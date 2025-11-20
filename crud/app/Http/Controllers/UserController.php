@@ -55,7 +55,13 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        
+        $updated = User::where('id', $id)->update($request->except(['_token', '_method']));
+
+        if( $updated ) {
+            return redirect()->back()->with('message','Sucesso');
+        }
+
+        return redirect()->back()->with('message','Erro');
     }
 
     /**
